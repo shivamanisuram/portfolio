@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suram Shivamani — Full Stack & AI Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #03060a;
+  --surface: #070d14;
+  --card: #0b1520;
+  --border: #142030;
+  --accent: #00ffe0;
+  --accent2: #ff4d6d;
+  --accent3: #ffd166;
+  --ai: #c77dff;
+  --pay: #06d6a0;
+  --text: #d6e8f5;
+  --muted: #4a6680;
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-serif: 'Instrument Serif', serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── CURSOR ─── */
+.cursor { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; position: fixed; top:0; left:0; pointer-events:none; z-index:9999; mix-blend-mode: screen; transition: transform 0.08s; }
+.cursor-ring { width: 32px; height: 32px; border: 1px solid var(--accent); border-radius: 50%; position: fixed; top:0; left:0; pointer-events:none; z-index:9998; opacity: 0.4; transition: transform 0.18s ease, width 0.2s, height 0.2s, opacity 0.2s; }
+.cursor.expand { transform: translate(-50%,-50%) scale(3); opacity: 0.3; }
+
+/* ─── SCANLINES ─── */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,224,0.012) 2px, rgba(0,255,224,0.012) 4px);
+  pointer-events: none; z-index: 1000;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 56px;
+  background: rgba(3,6,10,0.85);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(20,32,48,0.8);
+}
+.nav-logo {
+  font-family: var(--font-mono); font-size: 13px;
+  color: var(--accent); letter-spacing: 3px;
+}
+.nav-logo span { color: var(--muted); }
+.nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+.nav-links a {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--muted); text-decoration: none;
+  letter-spacing: 2px; text-transform: uppercase;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 1px; background: var(--accent); transform: scaleX(0);
+  transform-origin: left; transition: transform 0.25s;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--bg); background: var(--accent);
+  padding: 9px 22px; text-decoration: none;
+  letter-spacing: 2px; text-transform: uppercase;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: opacity 0.2s;
+}
+.nav-cta:hover { opacity: 0.85; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  padding: 130px 56px 80px;
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1fr 420px;
+  gap: 60px; align-items: center;
+}
+
+.hero-bg-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,255,224,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,224,0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.hero-bg-radial {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 70% at 60% 50%, rgba(0,255,224,0.05) 0%, transparent 60%),
+              radial-gradient(ellipse 50% 50% at 10% 80%, rgba(199,125,255,0.06) 0%, transparent 60%);
+}
+
+.hero-left { position: relative; z-index: 2; }
+.hero-eyebrow {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--accent); letter-spacing: 4px; text-transform: uppercase;
+  margin-bottom: 28px; display: flex; align-items: center; gap: 14px;
+  opacity: 0; animation: fadeSlide 0.7s ease 0.1s forwards;
+}
+.eyebrow-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: blink 1.2s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.hero-name {
+  font-size: clamp(60px, 8vw, 110px);
+  font-weight: 800; line-height: 0.9;
+  letter-spacing: -2px; margin-bottom: 12px;
+  opacity: 0; animation: fadeSlide 0.7s ease 0.25s forwards;
+}
+.hero-name .outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+  display: block;
+}
+.hero-name .solid { color: var(--text); display: block; }
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.5vw, 34px);
+  font-style: italic; color: var(--muted);
+  margin-bottom: 36px;
+  opacity: 0; animation: fadeSlide 0.7s ease 0.4s forwards;
+}
+
+.hero-badges {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 48px;
+  opacity: 0; animation: fadeSlide 0.7s ease 0.55s forwards;
+}
+.badge {
+  font-family: var(--font-mono); font-size: 10px;
+  padding: 6px 14px; letter-spacing: 1.5px; text-transform: uppercase;
+  border: 1px solid; display: flex; align-items: center; gap: 7px;
+}
+.badge-ai { border-color: var(--ai); color: var(--ai); }
+.badge-pay { border-color: var(--pay); color: var(--pay); }
+.badge-rt { border-color: var(--accent3); color: var(--accent3); }
+.badge-cloud { border-color: var(--accent); color: var(--accent); }
+.badge-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+.hero-desc {
+  font-size: 15px; line-height: 1.9; color: var(--muted);
+  max-width: 500px; margin-bottom: 48px; font-weight: 400;
+  opacity: 0; animation: fadeSlide 0.7s ease 0.65s forwards;
+}
+
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; opacity: 0; animation: fadeSlide 0.7s ease 0.75s forwards; }
+.btn-primary {
+  background: var(--accent); color: var(--bg);
+  padding: 13px 34px; font-family: var(--font-mono);
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  text-decoration: none; font-weight: 700;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: opacity 0.2s;
+}
+.btn-primary:hover { opacity: 0.8; }
+.btn-outline {
+  border: 1px solid var(--border); color: var(--muted);
+  padding: 13px 34px; font-family: var(--font-mono);
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  text-decoration: none; transition: border-color 0.2s, color 0.2s;
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* HERO TERMINAL */
+.hero-right { position: relative; z-index: 2; opacity: 0; animation: fadeSlide 0.7s ease 0.5s forwards; }
+.terminal {
+  background: rgba(7,13,20,0.95);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px; color: var(--text);
+  position: relative; overflow: hidden;
+}
+.terminal-bar {
+  background: #0b1520; border-bottom: 1px solid var(--border);
+  padding: 10px 16px; display: flex; align-items: center; gap: 8px;
+}
+.t-dot { width: 10px; height: 10px; border-radius: 50%; }
+.t-title { font-family: var(--font-mono); font-size: 10px; color: var(--muted); margin-left: auto; letter-spacing: 1px; }
+.terminal-body { padding: 20px 20px; line-height: 2; }
+.t-prompt { color: var(--accent); }
+.t-cmd { color: var(--text); }
+.t-out { color: var(--muted); padding-left: 16px; display: block; }
+.t-ai { color: var(--ai); padding-left: 16px; display: block; }
+.t-pay { color: var(--pay); padding-left: 16px; display: block; }
+.t-warn { color: var(--accent3); padding-left: 16px; display: block; }
+.t-cursor { display: inline-block; width: 7px; height: 14px; background: var(--accent); animation: blink 0.9s step-end infinite; vertical-align: text-bottom; }
+
+/* STATS STRIP */
+.stats-strip {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 40px 56px;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+}
+.stat-item {
+  padding: 24px 32px;
+  background: var(--card);
+  display: flex; flex-direction: column; gap: 8px;
+  border-left: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+.stat-item:hover { border-color: var(--accent); }
+.stat-num {
+  font-size: 42px; font-weight: 800; line-height: 1;
+  color: var(--accent); letter-spacing: -1px;
+}
+.stat-label { font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+
+/* ─── SECTION BASE ─── */
+section { padding: 100px 56px; position: relative; }
+.section-head {
+  display: flex; align-items: center; gap: 20px;
+  margin-bottom: 64px;
+}
+.s-num { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: 2px; }
+.s-title { font-size: clamp(36px,4vw,60px); font-weight: 800; letter-spacing: -1px; line-height: 1; }
+.s-line { flex: 1; height: 1px; background: var(--border); max-width: 160px; }
+
+/* ─── TICKER ─── */
+.ticker-wrap {
+  overflow: hidden; padding: 14px 0;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.ticker { display: flex; gap: 48px; width: max-content; animation: ticker 22s linear infinite; }
+.ticker-item {
+  font-family: var(--font-mono); font-size: 13px;
+  letter-spacing: 3px; color: var(--border);
+  white-space: nowrap; display: flex; align-items: center; gap: 20px;
+}
+.ticker-item .t-accent { color: var(--accent); }
+.ticker-item .t-ai { color: var(--ai); padding-left: 0; display: inline; }
+.ticker-item .t-pay { color: var(--pay); padding-left:0; display: inline; }
+@keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+/* ─── SKILLS ─── */
+.skills-section { background: var(--surface); }
+.skills-categories { display: flex; flex-direction: column; gap: 48px; }
+.skill-cat-title {
+  font-family: var(--font-mono); font-size: 10px;
+  color: var(--accent); letter-spacing: 3px; text-transform: uppercase;
+  margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
+}
+.skill-cat-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.skills-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-pill {
+  font-family: var(--font-mono); font-size: 11px;
+  padding: 8px 18px; letter-spacing: 1px;
+  border: 1px solid var(--border); color: var(--muted);
+  transition: all 0.25s; cursor: default;
+  position: relative; overflow: hidden;
+}
+.skill-pill::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--accent); transform: translateX(-101%);
+  transition: transform 0.25s ease;
+}
+.skill-pill span { position: relative; z-index: 1; }
+.skill-pill:hover { color: var(--bg); border-color: var(--accent); }
+.skill-pill:hover::before { transform: translateX(0); }
+.skill-pill.ai-pill::before { background: var(--ai); }
+.skill-pill.ai-pill:hover { border-color: var(--ai); }
+.skill-pill.pay-pill::before { background: var(--pay); }
+.skill-pill.pay-pill:hover { border-color: var(--pay); }
+
+/* ─── PROJECTS ─── */
+.projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.proj-card {
+  background: var(--card); padding: 44px 40px;
+  position: relative; overflow: hidden;
+  transition: background 0.3s;
+  display: flex; flex-direction: column;
+}
+.proj-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+}
+.proj-card:hover::before { transform: scaleX(1); }
+.proj-card:hover { background: #0d1d2e; }
+.proj-card.featured {
+  grid-column: span 2;
+  border-top: 2px solid var(--accent);
+  background: linear-gradient(135deg, #0c1c2c 0%, var(--card) 100%);
+}
+.proj-card.featured::before { display: none; }
+.proj-num {
+  font-family: var(--font-mono); font-size: 10px;
+  color: var(--accent); letter-spacing: 2px; margin-bottom: 18px;
+}
+.proj-title {
+  font-size: clamp(26px, 2.5vw, 40px);
+  font-weight: 800; letter-spacing: -0.5px;
+  line-height: 1; margin-bottom: 16px;
+}
+.proj-desc {
+  font-size: 13.5px; line-height: 1.85; color: var(--muted);
+  margin-bottom: 28px; font-weight: 400;
+}
+.proj-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.p-tag {
+  font-family: var(--font-mono); font-size: 10px;
+  padding: 4px 11px; letter-spacing: 1px;
+  border: 1px solid var(--border); color: var(--muted);
+}
+.p-tag.hi { border-color: var(--accent); color: var(--accent); }
+.p-tag.ai { border-color: var(--ai); color: var(--ai); }
+.p-tag.pay { border-color: var(--pay); color: var(--pay); }
+.p-tag.rt { border-color: var(--accent3); color: var(--accent3); }
+.proj-links { display: flex; gap: 20px; margin-top: auto; }
+.proj-link {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--accent); letter-spacing: 2px;
+  text-transform: uppercase; text-decoration: none;
+  display: flex; align-items: center; gap: 7px;
+  transition: gap 0.2s;
+}
+.proj-link:hover { gap: 14px; }
+.proj-link::after { content: '→'; }
+.proj-link.gh { color: var(--muted); }
+.proj-link.gh::after { content: '↗'; }
+.proj-link.gh:hover { color: var(--text); }
+
+/* featured inner layout */
+.feat-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.feat-badge-row { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.feat-badge {
+  font-family: var(--font-mono); font-size: 9px;
+  padding: 5px 12px; letter-spacing: 1.5px; text-transform: uppercase;
+  border-radius: 2px; font-weight: 700;
+}
+.fb-ai { background: rgba(199,125,255,0.12); color: var(--ai); border: 1px solid rgba(199,125,255,0.3); }
+.fb-pay { background: rgba(6,214,160,0.1); color: var(--pay); border: 1px solid rgba(6,214,160,0.3); }
+.fb-rt { background: rgba(255,209,102,0.1); color: var(--accent3); border: 1px solid rgba(255,209,102,0.3); }
+.fb-cloud { background: rgba(0,255,224,0.08); color: var(--accent); border: 1px solid rgba(0,255,224,0.25); }
+
+/* Project terminal mockup */
+.proj-terminal {
+  background: var(--bg); border: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 10.5px;
+  height: 100%; min-height: 280px;
+}
+.pt-bar {
+  background: #070d14; border-bottom: 1px solid var(--border);
+  padding: 9px 14px; display: flex; align-items: center; gap: 7px;
+}
+.pt-dot { width: 9px; height: 9px; border-radius: 50%; }
+.pt-filename { font-size: 9px; color: var(--muted); margin-left: auto; letter-spacing: 1px; }
+.pt-body { padding: 16px; line-height: 1.9; }
+.pt-line { display: flex; gap: 12px; }
+.pt-ln { color: #1a2e44; width: 16px; text-align: right; flex-shrink: 0; user-select: none; }
+.c-k { color: #c77dff; }
+.c-f { color: var(--accent); }
+.c-s { color: var(--accent3); }
+.c-c { color: #1e3a5a; }
+.c-n { color: var(--pay); }
+.c-t { color: var(--text); }
+.c-ai { color: var(--ai); }
+
+/* ─── AI SECTION ─── */
+.ai-section { background: var(--surface); }
+.ai-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.ai-card {
+  background: var(--card); padding: 36px 32px;
+  border-top: 2px solid transparent;
+  transition: border-color 0.3s, background 0.3s;
+  position: relative; overflow: hidden;
+}
+.ai-card::after {
+  content: ''; position: absolute; bottom: 0; right: 0;
+  width: 80px; height: 80px;
+  background: radial-gradient(circle, rgba(199,125,255,0.08) 0%, transparent 70%);
+  transition: opacity 0.3s;
+}
+.ai-card:hover { border-color: var(--ai); background: #0e1a2a; }
+.ai-icon { font-size: 32px; margin-bottom: 18px; }
+.ai-name {
+  font-size: 18px; font-weight: 700; letter-spacing: -0.3px;
+  margin-bottom: 8px; color: var(--text);
+}
+.ai-model { font-family: var(--font-mono); font-size: 10px; color: var(--ai); letter-spacing: 1.5px; margin-bottom: 14px; }
+.ai-desc { font-size: 13px; line-height: 1.75; color: var(--muted); }
+
+/* ─── PAYMENT SECTION ─── */
+.pay-section { }
+.pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.pay-card {
+  background: var(--card); padding: 40px 36px;
+  border-left: 2px solid var(--border);
+  transition: border-color 0.3s;
+}
+.pay-card:hover { border-color: var(--pay); }
+.pay-icon { font-size: 28px; margin-bottom: 16px; }
+.pay-name { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.pay-tag { font-family: var(--font-mono); font-size: 10px; color: var(--pay); letter-spacing: 1.5px; margin-bottom: 14px; }
+.pay-features { display: flex; flex-direction: column; gap: 8px; }
+.pay-feat {
+  font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  display: flex; align-items: center; gap: 10px;
+}
+.pay-feat::before { content: '✓'; color: var(--pay); }
+
+/* ─── EXPERIENCE ─── */
+.exp-section { background: var(--surface); }
+.exp-list { display: flex; flex-direction: column; gap: 2px; }
+.exp-item {
+  background: var(--card); padding: 36px 40px;
+  display: grid; grid-template-columns: 180px 1fr; gap: 40px;
+  align-items: start; transition: background 0.2s;
+  border-left: 2px solid var(--border);
+  transition: border-color 0.3s, background 0.3s;
+}
+.exp-item:hover { border-color: var(--accent); background: #0c1a28; }
+.exp-period { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 1.5px; padding-top: 3px; }
+.exp-role { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; margin-bottom: 4px; }
+.exp-company { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: 2px; margin-bottom: 14px; }
+.exp-pts { display: flex; flex-direction: column; gap: 8px; }
+.exp-pt { font-size: 13px; line-height: 1.7; color: var(--muted); display: flex; gap: 10px; }
+.exp-pt::before { content: '▸'; color: var(--accent); flex-shrink: 0; }
+
+/* ─── ABOUT ─── */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.about-text { font-size: 15px; line-height: 1.9; color: var(--muted); }
+.about-text p + p { margin-top: 20px; }
+.about-text strong { color: var(--text); }
+.about-stats { display: flex; flex-direction: column; gap: 2px; }
+.abt-row {
+  background: var(--card); padding: 18px 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-left: 2px solid var(--border); transition: border-color 0.25s;
+}
+.abt-row:hover { border-color: var(--accent); }
+.abt-key { font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; }
+.abt-val { font-family: var(--font-mono); font-size: 11px; color: var(--text); letter-spacing: 1px; }
+
+/* ─── CONTACT ─── */
+.contact-section { text-align: center; padding: 120px 56px; background: var(--surface); }
+.contact-big {
+  font-size: clamp(52px, 8vw, 120px);
+  font-weight: 800; letter-spacing: -3px; line-height: 0.9;
+  margin-bottom: 40px;
+}
+.contact-big .outline-text { color: transparent; -webkit-text-stroke: 1.5px var(--accent); }
+.contact-sub { font-size: 15px; line-height: 1.8; color: var(--muted); max-width: 440px; margin: 0 auto 48px; }
+.contact-email {
+  font-family: var(--font-mono); font-size: 16px;
+  color: var(--text); text-decoration: none; display: block;
+  margin-bottom: 48px; letter-spacing: 1px;
+  transition: color 0.2s;
+}
+.contact-email:hover { color: var(--accent); }
+.contact-info { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: 1px; margin-bottom: 48px; }
+.social-row { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.soc-link {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--muted); text-decoration: none;
+  padding: 10px 22px; letter-spacing: 2px; text-transform: uppercase;
+  border: 1px solid var(--border); transition: border-color 0.2s, color 0.2s;
+}
+.soc-link:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--border); padding: 28px 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--bg);
+}
+.footer-l, .footer-r { font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: 1.5px; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  section { padding: 70px 24px; }
+  .hero { padding: 110px 24px 70px; grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .stats-strip { grid-template-columns: repeat(2,1fr); padding: 24px; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .proj-card.featured { grid-column: span 1; }
+  .feat-inner { grid-template-columns: 1fr; }
+  .proj-terminal { display: none; }
+  .ai-grid { grid-template-columns: 1fr; }
+  .pay-grid { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  .exp-item { grid-template-columns: 1fr; gap: 12px; }
+  footer { flex-direction: column; gap: 10px; text-align: center; }
+  body { cursor: auto; }
+  .cursor, .cursor-ring { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-logo">SS<span>.</span>dev</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#ai">AI Stack</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:shivamanisuram@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bg-radial"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span class="eyebrow-dot"></span>Available for internships &amp; full-time roles</div>
+    <h1 class="hero-name">
+      <span class="solid">SURAM</span>
+      <span class="outline">SHIVAMANI</span>
+    </h1>
+    <div class="hero-title">Full Stack & AI Developer</div>
+
+    <div class="hero-badges">
+      <span class="badge badge-ai"><span class="badge-dot"></span>Gemini AI · RAG · LLM</span>
+      <span class="badge badge-pay"><span class="badge-dot"></span>Razorpay Payments</span>
+      <span class="badge badge-rt"><span class="badge-dot"></span>Real-Time · WebSockets</span>
+      <span class="badge badge-cloud"><span class="badge-dot"></span>AWS EC2 · Redis · Docker</span>
+    </div>
+
+    <p class="hero-desc">
+      3rd-year CS undergrad at SR University building production-grade, AI-powered web platforms. I ship end-to-end: from RAG pipelines and LLM integrations to Razorpay payment flows and AWS cloud deployments.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="mailto:shivamanisuram@gmail.com" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+
+  <!-- Terminal Panel -->
+  <div class="hero-right">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="t-dot" style="background:#ff5f57"></div>
+        <div class="t-dot" style="background:#febc2e"></div>
+        <div class="t-dot" style="background:#28c840"></div>
+        <span class="t-title">shivamani@dev ~ stack.sh</span>
+      </div>
+      <div class="terminal-body" style="line-height:1.85">
+        <span><span class="t-prompt">$ </span><span class="t-cmd">whoami</span></span>
+        <span class="t-out">suram_shivamani — full_stack_ai_dev</span>
+        <br>
+        <span><span class="t-prompt">$ </span><span class="t-cmd">cat ai_stack.json</span></span>
+        <span class="t-ai">▸ Google Gemini AI  [active]</span>
+        <span class="t-ai">▸ RAG + Pinecone    [active]</span>
+        <span class="t-ai">▸ Google Embeddings [active]</span>
+        <span class="t-ai">▸ Vercel AI SDK     [active]</span>
+        <br>
+        <span><span class="t-prompt">$ </span><span class="t-cmd">cat payments.json</span></span>
+        <span class="t-pay">▸ Razorpay SDK      [integrated]</span>
+        <span class="t-pay">▸ HMAC-SHA256 sign  [secured]</span>
+        <span class="t-pay">▸ Webhook verify    [99%+ uptime]</span>
+        <br>
+        <span><span class="t-prompt">$ </span><span class="t-cmd">cat cloud.sh</span></span>
+        <span class="t-warn">▸ AWS EC2 (3 apps)  [live]</span>
+        <span class="t-warn">▸ Redis caching     [enabled]</span>
+        <span class="t-warn">▸ Judge0 sandbox    [running]</span>
+        <br>
+        <span><span class="t-prompt">$ </span><span class="t-cmd">node --version</span></span>
+        <span class="t-out">250+ LeetCode · 8.875 CGPA · CodeAlpha Intern</span>
+        <br>
+        <span><span class="t-prompt">$ </span><span class="t-cmd">git status</span></span>
+        <span class="t-out">On branch: main → ready to ship <span class="t-cursor"></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STATS STRIP ─── -->
+<div class="stats-strip">
+  <div class="stat-item fade-up">
+    <div class="stat-num">250+</div>
+    <div class="stat-label">LeetCode Problems</div>
+  </div>
+  <div class="stat-item fade-up">
+    <div class="stat-num">8.87</div>
+    <div class="stat-label">CGPA / 10</div>
+  </div>
+  <div class="stat-item fade-up">
+    <div class="stat-num">5+</div>
+    <div class="stat-label">Full-Stack Apps</div>
+  </div>
+  <div class="stat-item fade-up">
+    <div class="stat-num">3</div>
+    <div class="stat-label">AWS EC2 Deployments</div>
+  </div>
+  <div class="stat-item fade-up">
+    <div class="stat-num">99%+</div>
+    <div class="stat-label">Payment Reliability</div>
+  </div>
+</div>
+
+<!-- ─── TICKER ─── -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <div class="ticker-item">REACT 19 <span class="t-accent">✦</span></div>
+    <div class="ticker-item">NEXT.JS 16 <span class="t-accent">✦</span></div>
+    <div class="ticker-item"><span class="t-ai">GEMINI AI</span> <span class="t-accent">✦</span></div>
+    <div class="ticker-item"><span class="t-ai">RAG PIPELINE</span> <span class="t-accent">✦</span></div>
+    <div class="ticker-item"><span class="t-pay">RAZORPAY</span> <span class="t-accent">✦</span></div>
+    <div class="ticker-item">AWS EC2 <span class="t-accent">✦</span></div>
+    <div class="ticker-item">NODE.JS <span class="t-accent">✦</span></div>
+    <div class="ticker-item">WEBSOCKETS <span class="t-accent">✦</span></div>
+    <div class="ticker-item">REDIS <span class="t-accent">✦</span></div>
+    <div class="ticker-item">TYPESCRIPT <span class="t-accent">✦</span></div>
+    <div class="ticker-item">JUDGE0 API <span class="t-accent">✦</span></div>
+    <div class="ticker-item">REACT 19 <span class="t-accent">✦</span></div>
+    <div class="ticker-item">NEXT.JS 16 <span class="t-accent">✦</span></div>
+    <div class="ticker-item"><span class="t-ai">GEMINI AI</span> <span class="t-accent">✦</span></div>
+    <div class="ticker-item"><span class="t-ai">RAG PIPELINE</span> <span class="t-accent">✦</span></div>
+    <div class="ticker-item"><span class="t-pay">RAZORPAY</span> <span class="t-accent">✦</span></div>
+    <div class="ticker-item">AWS EC2 <span class="t-accent">✦</span></div>
+    <div class="ticker-item">NODE.JS <span class="t-accent">✦</span></div>
+    <div class="ticker-item">WEBSOCKETS <span class="t-accent">✦</span></div>
+    <div class="ticker-item">REDIS <span class="t-accent">✦</span></div>
+    <div class="ticker-item">TYPESCRIPT <span class="t-accent">✦</span></div>
+    <div class="ticker-item">JUDGE0 API <span class="t-accent">✦</span></div>
+  </div>
+</div>
+
+<!-- ─── SKILLS ─── -->
+<section class="skills-section" id="skills">
+  <div class="section-head fade-up">
+    <span class="s-num">01.</span>
+    <h2 class="s-title">SKILLS</h2>
+    <div class="s-line"></div>
+  </div>
+  <div class="skills-categories">
+    <div class="fade-up">
+      <div class="skill-cat-title">Frontend</div>
+      <div class="skills-row">
+        <div class="skill-pill"><span>React 19</span></div>
+        <div class="skill-pill"><span>Next.js 16</span></div>
+        <div class="skill-pill"><span>TypeScript</span></div>
+        <div class="skill-pill"><span>Redux Toolkit</span></div>
+        <div class="skill-pill"><span>TanStack Query</span></div>
+        <div class="skill-pill"><span>Zustand</span></div>
+        <div class="skill-pill"><span>Tailwind CSS v4</span></div>
+        <div class="skill-pill"><span>Shadcn UI</span></div>
+        <div class="skill-pill"><span>React Hook Form</span></div>
+        <div class="skill-pill"><span>Zod</span></div>
+        <div class="skill-pill"><span>Recharts</span></div>
+        <div class="skill-pill"><span>Monaco Editor</span></div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="skill-cat-title">Backend & Databases</div>
+      <div class="skills-row">
+        <div class="skill-pill"><span>Node.js</span></div>
+        <div class="skill-pill"><span>Express 5</span></div>
+        <div class="skill-pill"><span>Prisma 7</span></div>
+        <div class="skill-pill"><span>MongoDB</span></div>
+        <div class="skill-pill"><span>PostgreSQL</span></div>
+        <div class="skill-pill"><span>Redis</span></div>
+        <div class="skill-pill"><span>RESTful APIs</span></div>
+        <div class="skill-pill"><span>Better Auth</span></div>
+        <div class="skill-pill"><span>JWT</span></div>
+        <div class="skill-pill"><span>WebSockets</span></div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="skill-cat-title" style="color:var(--ai)">AI & LLM Integration</div>
+      <div class="skills-row">
+        <div class="skill-pill ai-pill"><span>Google Gemini AI</span></div>
+        <div class="skill-pill ai-pill"><span>RAG Pipeline</span></div>
+        <div class="skill-pill ai-pill"><span>Pinecone Vector DB</span></div>
+        <div class="skill-pill ai-pill"><span>Google Embeddings</span></div>
+        <div class="skill-pill ai-pill"><span>Vercel AI SDK</span></div>
+        <div class="skill-pill ai-pill"><span>LLM Prompt Eng.</span></div>
+        <div class="skill-pill ai-pill"><span>Inngest (async AI)</span></div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="skill-cat-title" style="color:var(--pay)">Payments & Cloud</div>
+      <div class="skills-row">
+        <div class="skill-pill pay-pill"><span>Razorpay SDK</span></div>
+        <div class="skill-pill pay-pill"><span>HMAC-SHA256</span></div>
+        <div class="skill-pill pay-pill"><span>Webhook Verification</span></div>
+        <div class="skill-pill"><span>AWS EC2</span></div>
+        <div class="skill-pill"><span>Linux</span></div>
+        <div class="skill-pill"><span>Cloudinary</span></div>
+        <div class="skill-pill"><span>Vercel</span></div>
+        <div class="skill-pill"><span>GitHub Webhooks</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROJECTS ─── -->
+<section id="projects">
+  <div class="section-head fade-up">
+    <span class="s-num">02.</span>
+    <h2 class="s-title">PROJECTS</h2>
+    <div class="s-line"></div>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- FEATURED: AI Code Reviewer -->
+    <div class="proj-card featured fade-up">
+      <div class="feat-inner">
+        <div>
+          <div class="feat-badge-row">
+            <span class="feat-badge fb-ai">🤖 Gemini AI</span>
+            <span class="feat-badge fb-ai">🔍 RAG Pipeline</span>
+            <span class="feat-badge fb-pay">💳 Monetized SaaS</span>
+            <span class="feat-badge fb-cloud">▲ Vercel</span>
+          </div>
+          <div class="proj-num">01 — Featured · AI SaaS</div>
+          <h3 class="proj-title">AI CODE<br>REVIEWER</h3>
+          <p class="proj-desc">
+            Production SaaS platform that auto-triggers on every GitHub PR via Webhook, runs Gemini AI analysis through a full RAG pipeline backed by Pinecone vector DB, and returns context-aware code review in real time. Ships with Free & Pro tiers with Prisma-enforced rate limiting and an analytics dashboard.
+          </p>
+          <div class="proj-tags">
+            <span class="p-tag ai">Gemini AI</span>
+            <span class="p-tag ai">RAG</span>
+            <span class="p-tag ai">Pinecone</span>
+            <span class="p-tag hi">Next.js 16</span>
+            <span class="p-tag">TypeScript</span>
+            <span class="p-tag">PostgreSQL</span>
+            <span class="p-tag">Prisma 7</span>
+            <span class="p-tag">Inngest</span>
+            <span class="p-tag">Better Auth</span>
+            <span class="p-tag">Recharts</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://college-platform-internshi-project.vercel.app/" target="_blank" class="proj-link">Live Demo</a>
+          </div>
+        </div>
+        <!-- Code Mockup -->
+        <div class="proj-terminal">
+          <div class="pt-bar">
+            <div class="pt-dot" style="background:#ff5f57"></div>
+            <div class="pt-dot" style="background:#febc2e"></div>
+            <div class="pt-dot" style="background:#28c840"></div>
+            <span class="pt-filename">ragReview.ts</span>
+          </div>
+          <div class="pt-body">
+            <div class="pt-line"><span class="pt-ln">1</span><span><span class="c-k">const</span> <span class="c-f">reviewPR</span> = <span class="c-k">async</span> (pr) => {</span></div>
+            <div class="pt-line"><span class="pt-ln">2</span><span>  <span class="c-c">// embed codebase → Pinecone</span></span></div>
+            <div class="pt-line"><span class="pt-ln">3</span><span>  <span class="c-k">const</span> ctx = <span class="c-k">await</span> <span class="c-f">vectorSearch</span>(pr);</span></div>
+            <div class="pt-line"><span class="pt-ln">4</span><span></span></div>
+            <div class="pt-line"><span class="pt-ln">5</span><span>  <span class="c-c">// RAG → Gemini AI</span></span></div>
+            <div class="pt-line"><span class="pt-ln">6</span><span>  <span class="c-k">const</span> review = <span class="c-k">await</span> <span class="c-f">gemini</span>.generate({</span></div>
+            <div class="pt-line"><span class="pt-ln">7</span><span>    context: ctx,</span></div>
+            <div class="pt-line"><span class="pt-ln">8</span><span>    diff: pr.<span class="c-f">getDiff</span>(),</span></div>
+            <div class="pt-line"><span class="pt-ln">9</span><span>  });</span></div>
+            <div class="pt-line"><span class="pt-ln">10</span><span></span></div>
+            <div class="pt-line"><span class="pt-ln">11</span><span>  <span class="c-c">// enforce rate limit (Prisma)</span></span></div>
+            <div class="pt-line"><span class="pt-ln">12</span><span>  <span class="c-k">await</span> <span class="c-f">enforceUsageCap</span>(userId);</span></div>
+            <div class="pt-line"><span class="pt-ln">13</span><span>  <span class="c-k">return</span> <span class="c-f">postComment</span>(review);</span></div>
+            <div class="pt-line"><span class="pt-ln">14</span><span>}; <span class="c-c">// via Inngest async job</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DevArena -->
+    <div class="proj-card featured fade-up" style="border-top-color: var(--ai)">
+      <div class="feat-inner">
+        <div>
+          <div class="feat-badge-row">
+            <span class="feat-badge fb-ai">🤖 Gemini DSA Hints</span>
+            <span class="feat-badge fb-pay">💳 Razorpay Pro</span>
+            <span class="feat-badge fb-rt">⚡ Judge0 Sandbox</span>
+            <span class="feat-badge fb-cloud">☁ AWS EC2</span>
+          </div>
+          <div class="proj-num">02 — Featured · Competitive Platform</div>
+          <h3 class="proj-title">DEVARENA</h3>
+          <p class="proj-desc">
+            Scalable competitive programming platform deployed on AWS EC2 with a Monaco Editor in-browser IDE, multi-language execution (C++, Java, Python) via Judge0. AI-powered DSA hint engine via Gemini API. Full Razorpay Pro payment flow with HMAC-SHA256 signing, order lifecycle management &amp; server-side webhook verification at 99%+ reliability.
+          </p>
+          <div class="proj-tags">
+            <span class="p-tag ai">Gemini AI</span>
+            <span class="p-tag pay">Razorpay</span>
+            <span class="p-tag hi">AWS EC2</span>
+            <span class="p-tag rt">Judge0 API</span>
+            <span class="p-tag">React 19</span>
+            <span class="p-tag">Redux Toolkit</span>
+            <span class="p-tag">Express 5</span>
+            <span class="p-tag">MongoDB</span>
+            <span class="p-tag">Redis</span>
+            <span class="p-tag">Monaco Editor</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/shivamanisuram/LEETCODE-CLONE" target="_blank" class="proj-link">GitHub</a>
+          </div>
+        </div>
+        <div class="proj-terminal">
+          <div class="pt-bar">
+            <div class="pt-dot" style="background:#ff5f57"></div>
+            <div class="pt-dot" style="background:#febc2e"></div>
+            <div class="pt-dot" style="background:#28c840"></div>
+            <span class="pt-filename">payment.ts</span>
+          </div>
+          <div class="pt-body">
+            <div class="pt-line"><span class="pt-ln">1</span><span><span class="c-c">// Razorpay Pro upgrade</span></span></div>
+            <div class="pt-line"><span class="pt-ln">2</span><span><span class="c-k">const</span> order = <span class="c-k">await</span> razorpay</span></div>
+            <div class="pt-line"><span class="pt-ln">3</span><span>  .orders.<span class="c-f">create</span>({ amount, currency });</span></div>
+            <div class="pt-line"><span class="pt-ln">4</span><span></span></div>
+            <div class="pt-line"><span class="pt-ln">5</span><span><span class="c-c">// HMAC-SHA256 server verify</span></span></div>
+            <div class="pt-line"><span class="pt-ln">6</span><span><span class="c-k">const</span> sig = <span class="c-f">hmac</span>(<span class="c-s">'sha256'</span>,</span></div>
+            <div class="pt-line"><span class="pt-ln">7</span><span>  secret).<span class="c-f">update</span>(payload);</span></div>
+            <div class="pt-line"><span class="pt-ln">8</span><span></span></div>
+            <div class="pt-line"><span class="pt-ln">9</span><span><span class="c-c">// AI DSA hint engine</span></span></div>
+            <div class="pt-line"><span class="pt-ln">10</span><span><span class="c-k">const</span> hint = <span class="c-k">await</span> <span class="c-f">gemini</span>.<span class="c-f">hint</span>({</span></div>
+            <div class="pt-line"><span class="pt-ln">11</span><span>  problem, userCode,</span></div>
+            <div class="pt-line"><span class="pt-ln">12</span><span>}); <span class="c-c">// context-sensitive</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Task Manager -->
+    <div class="proj-card fade-up">
+      <div class="proj-num">03 — AI Productivity</div>
+      <h3 class="proj-title">AI TASK<br>MANAGER</h3>
+      <p class="proj-desc">
+        Intelligent task management platform with LLM-powered task suggestions, priority scoring, and deadline prediction. Features real-time collaboration and smart notifications.
+      </p>
+      <div class="proj-tags">
+        <span class="p-tag ai">LLM Integration</span>
+        <span class="p-tag hi">React</span>
+        <span class="p-tag">Node.js</span>
+        <span class="p-tag">MongoDB</span>
+        <span class="p-tag rt">Real-Time</span>
+      </div>
+      <div class="proj-links">
+        <a href="https://ai-task-frontend-h7he.onrender.com/" target="_blank" class="proj-link">Live App</a>
+      </div>
+    </div>
+
+    <!-- HRMS -->
+    <div class="proj-card fade-up">
+      <div class="proj-num">04 — Enterprise Platform</div>
+      <h3 class="proj-title">HRMS<br>PLATFORM</h3>
+      <p class="proj-desc">
+        Full-featured Human Resource Management System with employee lifecycle management, payroll, attendance tracking, leave management, and role-based access control built for enterprise scale.
+      </p>
+      <div class="proj-tags">
+        <span class="p-tag hi">React</span>
+        <span class="p-tag">Node.js</span>
+        <span class="p-tag">PostgreSQL</span>
+        <span class="p-tag">Tailwind CSS</span>
+        <span class="p-tag">JWT Auth</span>
+      </div>
+      <div class="proj-links">
+        <a href="https://hrms-blond-ten.vercel.app/" target="_blank" class="proj-link">Live Demo</a>
+      </div>
+    </div>
+
+    <!-- Swiggy Clone -->
+    <div class="proj-card fade-up">
+      <div class="proj-num">05 — Full Stack</div>
+      <h3 class="proj-title">SWIGGY<br>CLONE</h3>
+      <p class="proj-desc">
+        Food delivery platform clone with live restaurant listings, cart management, order tracking, and seamless checkout. Built on MERN with Next.js for SSR performance and real-time order status updates.
+      </p>
+      <div class="proj-tags">
+        <span class="p-tag hi">Next.js</span>
+        <span class="p-tag">React</span>
+        <span class="p-tag">Tailwind CSS</span>
+        <span class="p-tag">MongoDB</span>
+        <span class="p-tag">Node.js</span>
+      </div>
+      <div class="proj-links">
+        <a href="https://github.com/shivamanisuram/SWIGGY-CLONE" target="_blank" class="proj-link gh">GitHub</a>
+      </div>
+    </div>
+
+    <!-- College Platform -->
+    <div class="proj-card fade-up">
+      <div class="proj-num">06 — Ed-Tech Platform</div>
+      <h3 class="proj-title">COLLEGE<br>PLATFORM</h3>
+      <p class="proj-desc">
+        Comprehensive college management platform with course enrollment, faculty portals, grade management, announcements, and student dashboards. Deployed and serving live users on Vercel.
+      </p>
+      <div class="proj-tags">
+        <span class="p-tag hi">React</span>
+        <span class="p-tag">Node.js</span>
+        <span class="p-tag">MongoDB</span>
+        <span class="p-tag">Tailwind CSS</span>
+        <span class="p-tag">Vercel</span>
+      </div>
+      <div class="proj-links">
+        <a href="https://college-platform-internshi-project.vercel.app/" target="_blank" class="proj-link">Live Demo</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── AI INTEGRATION SHOWCASE ─── -->
+<section class="ai-section" id="ai">
+  <div class="section-head fade-up">
+    <span class="s-num">03.</span>
+    <h2 class="s-title" style="color:var(--ai)">AI STACK</h2>
+    <div class="s-line" style="background: rgba(199,125,255,0.3)"></div>
+  </div>
+  <p class="fade-up" style="font-size:14px;color:var(--muted);max-width:560px;line-height:1.85;margin-bottom:48px">
+    I build production AI features — not toy demos. From full RAG pipelines to context-aware LLM integrations that ship in real SaaS products.
+  </p>
+  <div class="ai-grid">
+    <div class="ai-card fade-up">
+      <div class="ai-icon">🔍</div>
+      <div class="ai-name">RAG Pipeline</div>
+      <div class="ai-model">Pinecone · Google Embeddings</div>
+      <div class="ai-desc">Full Retrieval-Augmented Generation system: embed entire codebase into Pinecone vector DB, semantic search at query time, inject retrieved context into Gemini for grounded, accurate responses.</div>
+    </div>
+    <div class="ai-card fade-up">
+      <div class="ai-icon">🤖</div>
+      <div class="ai-name">Gemini AI Integration</div>
+      <div class="ai-model">Google Gemini API · Vercel AI SDK</div>
+      <div class="ai-desc">Context-aware AI generation for code review comments, DSA problem hints, and developer analytics. Streaming responses via Vercel AI SDK with async job orchestration through Inngest.</div>
+    </div>
+    <div class="ai-card fade-up">
+      <div class="ai-icon">⚡</div>
+      <div class="ai-name">AI Hint Engine</div>
+      <div class="ai-model">Gemini · Judge0 · Problem Context</div>
+      <div class="ai-desc">Intelligent DSA hint system that reads both the problem statement and the user's current code attempt, then generates graduated hints — nudges to full explanation — reducing drop-off on hard problems.</div>
+    </div>
+    <div class="ai-card fade-up">
+      <div class="ai-icon">🔗</div>
+      <div class="ai-name">GitHub Webhook AI</div>
+      <div class="ai-model">GitHub Webhooks · PR Diffs · Gemini</div>
+      <div class="ai-desc">Event-driven pipeline: GitHub Webhook fires on every PR → Inngest background job processes → RAG-augmented Gemini review → auto-posts comment back to PR. Fully automated, zero manual trigger.</div>
+    </div>
+    <div class="ai-card fade-up">
+      <div class="ai-icon">📊</div>
+      <div class="ai-name">AI Task Intelligence</div>
+      <div class="ai-model">LLM · Priority Scoring</div>
+      <div class="ai-desc">LLM-powered task management with smart priority scoring, deadline prediction, and automated task categorization. Surfaces insights from natural language task descriptions.</div>
+    </div>
+    <div class="ai-card fade-up">
+      <div class="ai-icon">🚀</div>
+      <div class="ai-name">Async AI Jobs</div>
+      <div class="ai-model">Inngest · Event-Driven · Reliable</div>
+      <div class="ai-desc">Long-running AI processes via Inngest event-driven background jobs — retries, idempotency, monitoring, and rate-limit handling built-in. Production-grade reliability for AI workflows.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PAYMENT INTEGRATION ─── -->
+<section id="payments">
+  <div class="section-head fade-up">
+    <span class="s-num">04.</span>
+    <h2 class="s-title" style="color:var(--pay)">PAYMENT ENGINEERING</h2>
+    <div class="s-line" style="background: rgba(6,214,160,0.3)"></div>
+  </div>
+  <p class="fade-up" style="font-size:14px;color:var(--muted);max-width:560px;line-height:1.85;margin-bottom:48px">
+    Full end-to-end payment engineering — not just UI buttons. Secure order lifecycles, cryptographic signature verification, and webhook handling at 99%+ reliability.
+  </p>
+  <div class="pay-grid">
+    <div class="pay-card fade-up">
+      <div class="pay-icon">💳</div>
+      <div class="pay-name">Razorpay SDK Integration</div>
+      <div class="pay-tag">DevArena Pro Plan</div>
+      <div class="pay-features">
+        <span class="pay-feat">Order lifecycle management (create → capture → refund)</span>
+        <span class="pay-feat">HMAC-SHA256 signature generation & server-side verification</span>
+        <span class="pay-feat">Webhook endpoint with event signature validation</span>
+        <span class="pay-feat">99%+ payment callback reliability in production</span>
+        <span class="pay-feat">Idempotent payment processing to prevent double-charges</span>
+      </div>
+    </div>
+    <div class="pay-card fade-up">
+      <div class="pay-icon">🔒</div>
+      <div class="pay-name">Tiered Monetization System</div>
+      <div class="pay-tag">AI Code Reviewer SaaS</div>
+      <div class="pay-features">
+        <span class="pay-feat">Free & Pro plan enforcement via PostgreSQL + Prisma ORM</span>
+        <span class="pay-feat">Usage-based rate limiting per API endpoint</span>
+        <span class="pay-feat">Upgrade flow with plan change webhook handling</span>
+        <span class="pay-feat">Revenue-ready SaaS business model in production</span>
+        <span class="pay-feat">Analytics dashboard tracking active subscriptions</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE ─── -->
+<section class="exp-section" id="experience">
+  <div class="section-head fade-up">
+    <span class="s-num">05.</span>
+    <h2 class="s-title">EXPERIENCE</h2>
+    <div class="s-line"></div>
+  </div>
+  <div class="exp-list">
+    <div class="exp-item fade-up">
+      <div class="exp-period">Feb 2026<br>Mar 2026</div>
+      <div>
+        <div class="exp-role">Full Stack Developer Intern</div>
+        <div class="exp-company">Code Alpha — Remote</div>
+        <div class="exp-pts">
+          <span class="exp-pt">Developed 5+ responsive UI components and feature pages using React.js and Tailwind CSS, reducing UI-related bug reports by 30%.</span>
+          <span class="exp-pt">Integrated RESTful APIs with frontend modules using MVC architecture, cutting average data-fetch time by 20%.</span>
+          <span class="exp-pt">Improved code reusability across 3 major feature modules through proper abstraction and component architecture.</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item fade-up">
+      <div class="exp-period">2024<br>Present</div>
+      <div>
+        <div class="exp-role">Full Stack Developer</div>
+        <div class="exp-company">Independent Projects</div>
+        <div class="exp-pts">
+          <span class="exp-pt">Shipped AI-powered SaaS (code reviewer with RAG pipeline), competitive programming platform (DevArena), HRMS, and food delivery clone.</span>
+          <span class="exp-pt">Integrated Razorpay payments, Google Gemini AI, Pinecone vector DB, Judge0 sandbox execution, and AWS EC2 deployments across projects.</span>
+          <span class="exp-pt">Solved 250+ algorithmic problems on LeetCode and GeeksforGeeks; earned HackerRank Problem Solving Certification.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="section-head fade-up">
+    <span class="s-num">06.</span>
+    <h2 class="s-title">ABOUT</h2>
+    <div class="s-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <p>
+        I'm <strong>Suram Shivamani Reddy</strong>, a 3rd-year Computer Science student at SR University, Warangal (CGPA 8.875). I build full-stack applications that ship real AI and payment features — not prototypes.
+      </p>
+      <p>
+        My work spans <strong>RAG-powered AI code reviewers</strong>, <strong>competitive programming platforms</strong> with Razorpay Pro plans and Gemini hint engines, and <strong>enterprise HRMS systems</strong>. Every project I ship is deployed and production-grade.
+      </p>
+      <p>
+        I care deeply about <strong>scalable architecture</strong>, clean TypeScript, and developer experience. Whether it's wiring up HMAC-SHA256 payment verification or building a Pinecone vector search pipeline, I go all the way.
+      </p>
+    </div>
+    <div class="about-stats fade-up">
+      <div class="abt-row" style="border-left-color: var(--accent)">
+        <span class="abt-key">University</span>
+        <span class="abt-val">SR University, Warangal</span>
+      </div>
+      <div class="abt-row" style="border-left-color: var(--ai)">
+        <span class="abt-key">CGPA</span>
+        <span class="abt-val">8.875 / 10</span>
+      </div>
+      <div class="abt-row" style="border-left-color: var(--pay)">
+        <span class="abt-key">Graduation</span>
+        <span class="abt-val">2027</span>
+      </div>
+      <div class="abt-row" style="border-left-color: var(--accent3)">
+        <span class="abt-key">Specialization</span>
+        <span class="abt-val">Full Stack + AI</span>
+      </div>
+      <div class="abt-row" style="border-left-color: var(--accent)">
+        <span class="abt-key">LeetCode</span>
+        <span class="abt-val">250+ Problems</span>
+      </div>
+      <div class="abt-row" style="border-left-color: var(--ai)">
+        <span class="abt-key">Certifications</span>
+        <span class="abt-val">HackerRank Problem Solving</span>
+      </div>
+      <div class="abt-row" style="border-left-color: var(--pay)">
+        <span class="abt-key">Open To</span>
+        <span class="abt-val">Internships · Full-Time</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section class="contact-section" id="contact">
+  <div class="contact-big fade-up">LET'S<br><span class="outline-text">BUILD</span><br>TOGETHER</div>
+  <p class="contact-sub fade-up">
+    Open to full-time roles, internships, and ambitious projects. Let's ship something great.
+  </p>
+  <a href="mailto:shivamanisuram@gmail.com" class="contact-email fade-up">shivamanisuram@gmail.com</a>
+  <div class="contact-info fade-up">+91 6305804628 · Warangal, Telangana</div>
+  <div class="social-row fade-up">
+    <a href="https://github.com/shivamanisuram" target="_blank" class="soc-link">GitHub</a>
+    <a href="https://www.linkedin.com/in/suram-shivamani-reddy-9aa34a2b1/" target="_blank" class="soc-link">LinkedIn</a>
+    <a href="https://leetcode.com/u/shivamanisuram/" target="_blank" class="soc-link">LeetCode</a>
+    <a href="https://www.geeksforgeeks.org/user/shivamanisuram/" target="_blank" class="soc-link">GFG</a>
+    <a href="https://www.hackerrank.com/profile/shivamanisuram" target="_blank" class="soc-link">HackerRank</a>
+    <a href="mailto:shivamanisuram@gmail.com" class="soc-link">Email Me</a>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-l">© 2026 Suram Shivamani Reddy</div>
+  <div class="footer-r">Full Stack · AI · Payments · Cloud</div>
+</footer>
+
+<script>
+// ─── CURSOR ───
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('ring');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.transform = `translate(${mx-4}px,${my-4}px)`;
+});
+(function anim() {
+  rx += (mx-rx)*0.1; ry += (my-ry)*0.1;
+  ring.style.transform = `translate(${rx-16}px,${ry-16}px)`;
+  requestAnimationFrame(anim);
+})();
+document.querySelectorAll('a,.skill-pill,.proj-card,.ai-card,.pay-card,.stat-item').forEach(el => {
+  el.addEventListener('mouseenter', () => { ring.style.width = ring.style.height = '52px'; ring.style.opacity = '0.6'; });
+  el.addEventListener('mouseleave', () => { ring.style.width = ring.style.height = '32px'; ring.style.opacity = '0.4'; });
+});
+
+// ─── FADE ON SCROLL ───
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.fade-up').forEach((el, i) => {
+  el.style.transitionDelay = `${(i % 7) * 0.06}s`;
+  obs.observe(el);
+});
+
+// ─── NAV ACTIVE ───
+const sections = document.querySelectorAll('section[id]');
+const navAs = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  sections.forEach(s => {
+    const top = s.offsetTop - 120;
+    if (y >= top && y < top + s.offsetHeight) {
+      navAs.forEach(a => { a.style.color = ''; });
+      const match = document.querySelector(`.nav-links a[href="#${s.id}"]`);
+      if (match) match.style.color = 'var(--accent)';
+    }
+  });
+});
+</script>
+</body>
+</html>
